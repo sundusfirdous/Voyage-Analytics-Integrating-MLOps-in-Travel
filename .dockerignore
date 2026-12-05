@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+*.db
+mlruns
+tests
+notebooks
+airflow
+docs
+data
+gender_classification_files
+hotel_reccomendation_system

@@ -1,0 +1,13 @@
+streamlit
+pandas
+joblib
+numpy
+scikit-learn
+xgboost
+mlflow
+flask
+sentence-transformers
+gunicorn
+uvicorn==0.42.0
+
+

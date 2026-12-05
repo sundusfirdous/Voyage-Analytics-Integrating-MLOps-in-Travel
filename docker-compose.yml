@@ -1,0 +1,61 @@
+services:
+  mlflow:
+    build:
+      context: .
+      target: mlflow
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  flight-api:
+    build:
+      context: .
+      target: api
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      FLIGHT_MODEL_PATH: /app/flight_price_regression/flight_price_model_pipeline.joblib
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    ports:
+      - "8080:5000"
+    restart: unless-stopped
+
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      FLIGHT_DATA_PATH: /opt/project/data/flights.csv
+      FLIGHT_MODEL_PATH: /opt/project/flight_price_regression/flight_price_model_pipeline.joblib
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PYTHONPATH: /opt/project
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    ports:
+      - "8081:8080"
+    volumes:
+      - airflow-data:/opt/airflow
+      - ./airflow/dags:/opt/airflow/dags
+      - ./data:/opt/project/data:ro
+      - ./flight_price_regression:/opt/project/flight_price_regression
+      - ./mlrun:/opt/project/mlrun
+    command: standalone
+    restart: unless-stopped
+
+volumes:
+  airflow-data:
+  mlflow-data:

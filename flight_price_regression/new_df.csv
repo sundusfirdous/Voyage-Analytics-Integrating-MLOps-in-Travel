@@ -1,0 +1,13 @@
+from,to,time,distance
+Aracaju,Brasilia,2.0,1591
+Aracaju,Campo Grande,3.0,2655
+Aracaju,Sao Paulo,2.0,1697
+Brasilia,Aracaju,2.0,1591
+Brasilia,Campo Grande,2.0,1004
+Brasilia,Sao Paulo,1.5,1010
+Campo Grande,Aracaju,3.0,2655
+Campo Grande,Brasilia,2.0,1004
+Campo Grande,Sao Paulo,1.5,1242
+Sao Paulo,Aracaju,2.0,1697
+Sao Paulo,Brasilia,1.5,1010
+Sao Paulo,Campo Grande,1.5,1242
