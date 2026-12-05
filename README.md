@@ -7,30 +7,63 @@ This repository demonstrates regression, classification, recommendation, model t
 ```text
 .
 ├── airflow/
-│   ├── dags/flight_price_training.py
-│   └── Dockerfile
+│   ├── dags/
+│   │   └── flight_price_training.py
+│   ├── Dockerfile
+│   └── requirements.txt
 ├── data/
 │   ├── flights.csv
 │   ├── hotel_features.csv
 │   ├── hotels.csv
 │   ├── users.csv
 │   └── users_hotel_history.csv
-├── docs/mlops_workflows.md
+├── docs/
+│   └── mlops_workflows.md
 ├── flight_price_regression/
+│   ├── __init__.py
 │   ├── api.py
 │   ├── app.py
+│   ├── flight_price_model_pipeline.joblib
+│   ├── flight_price_model_rf.joblib
+│   ├── le_agency.joblib
+│   ├── le_from.joblib
+│   ├── le_to.joblib
+│   ├── le_type.joblib
+│   ├── new_df.csv
 │   └── train_model.py
 ├── gender_classification_files/
+│   ├── classifier.pkl
+│   ├── genderapp.py
+│   ├── label_encoder.pkl
+│   ├── name_gender_classifier.pkl
+│   ├── pca.pkl
+│   └── train_gender_classifier.py
 ├── hotel_reccomendation_system/
-├── k8s/flight-price-api.yaml
-├── mlrun/mlflow_tracking.py
-├── notebooks/
+│   ├── hotel_room.jpg
+│   ├── hotelapp.py
+│   └── recommender.py
+├── k8s/
+│   └── flight-price-api.yaml
+├── mlrun/
+│   ├── archive/
+│   │   └── mlflow_legacy.db
+│   ├── __init__.py
+│   ├── mlflow_tracking.py
+│   └── model_comparison.csv
 ├── tests/
+│   ├── test_flight_api.py
+│   ├── test_flight_training.py
+│   └── test_hotel_recommender.py
+├── .dockerignore
+├── .gitignore
+├── Capstone_Project_Productionization_of_ML_Systems.ipynb
+├── docker-compose.yml
 ├── Dockerfile
 ├── Jenkinsfile
-├── docker-compose.yml
-├── requirements.txt
-└── requirements_project
+├── README.md
+├── requirements-api.txt
+├── requirements-dev.txt
+└── requirements.txt
 ```
 
 ## Environment setup
@@ -151,9 +184,9 @@ The image must be available to the Kubernetes cluster. For remote clusters, push
 
 `Jenkinsfile` installs test dependencies, runs tests, trains and tracks the model, builds the API image, and on the `main` branch publishes and deploys it. Configure a Jenkins agent with Python, Docker, and `kubectl`; add a username/password credential named `docker-registry`, a file credential named `kubeconfig`, and a `DOCKER_REGISTRY` environment value containing the registry host/namespace. The Kubernetes cluster must be able to pull the published image.
 
-## Modeling notebooks and workflow guide
+## Notebook and workflow guide
 
-The repository includes three Colab/Jupyter-ready notebooks in `notebooks/`, plus the original project-template notebook `Capstone_Project_Productionization_of_ML_Systems.ipynb`. Each modeling notebook includes its own problem, data, modeling, evaluation, and summary sections. Workflow steps and screenshot capture points are in [docs/mlops_workflows.md](docs/mlops_workflows.md).
+The project-template notebook is at the repository root: `Capstone_Project_Productionization_of_ML_Systems.ipynb`. Workflow steps and screenshot capture points are in [docs/mlops_workflows.md](docs/mlops_workflows.md).
 
 The presentation video and external Google Drive sharing/submission are intentionally left to the project author.
 
